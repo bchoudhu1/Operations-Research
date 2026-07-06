@@ -34,7 +34,7 @@ from pathlib import Path
 from typing import Any, Dict, Optional
 from urllib import error, request
 
-DEFAULT_OLLAMA_URL = os.getenv("OLLAMA_URL", "http://localhost:11434")
+DEFAULT_OLLAMA_URL = os.getenv("OLLAMA_URL", "ENTER_PORT")
 DEFAULT_OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "qwen2.5:7b")
 
 
