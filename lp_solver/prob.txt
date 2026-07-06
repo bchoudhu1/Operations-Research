@@ -1,0 +1,46 @@
+A logistics company operates four delivery routes: North (N), South (S), East (E), and West (W).
+
+Maximize weekly profit.
+
+Profit per trip:
+N = 120
+S = 150
+E = 180
+W = 140
+
+Resource requirements per trip:
+Driver hours:
+N = 5, S = 6, E = 8, W = 7
+
+Fuel (liters):
+N = 20, S = 25, E = 30, W = 28
+
+Vehicle hours:
+N = 4, S = 5, E = 6, W = 5
+
+Available resources:
+Driver hours <= 1200
+Fuel <= 5000
+Vehicle hours <= 1000
+
+Operational constraints:
+N + S + E + W <= 180
+E + W <= 80
+
+Minimum service commitments:
+N >= 20
+S >= 25
+E >= 15
+W >= 20
+
+Additional requirements:
+N + S >= 60
+E + W >= 40
+
+Soft preferences:
+E <= 35
+W >= 25
+
+All variables must be non-negative.
+
+Determine the number of trips on each route that maximizes weekly profit while satisfying all resource and operational constraints.

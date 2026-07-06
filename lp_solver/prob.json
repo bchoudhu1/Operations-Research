@@ -1,0 +1,171 @@
+{
+  "name": "LogisticsProfitMaximization",
+  "sense": "max",
+  "objective": {
+    "N": 120.0,
+    "S": 150.0,
+    "E": 180.0,
+    "W": 140.0
+  },
+  "variables": {
+    "N": {
+      "lowBound": 0.0,
+      "upBound": null,
+      "cat": "Continuous"
+    },
+    "S": {
+      "lowBound": 0.0,
+      "upBound": null,
+      "cat": "Continuous"
+    },
+    "E": {
+      "lowBound": 0.0,
+      "upBound": null,
+      "cat": "Continuous"
+    },
+    "W": {
+      "lowBound": 0.0,
+      "upBound": null,
+      "cat": "Continuous"
+    }
+  },
+  "constraints": [
+    {
+      "name": "DriverHours",
+      "coeffs": {
+        "N": 5.0,
+        "S": 6.0,
+        "E": 8.0,
+        "W": 7.0
+      },
+      "sense": "<=",
+      "rhs": 1200.0,
+      "relaxable": false,
+      "weight": 1.0,
+      "raw_text": ""
+    },
+    {
+      "name": "Fuel",
+      "coeffs": {
+        "N": 20.0,
+        "S": 25.0,
+        "E": 30.0,
+        "W": 28.0
+      },
+      "sense": "<=",
+      "rhs": 5000.0,
+      "relaxable": false,
+      "weight": 1.0,
+      "raw_text": ""
+    },
+    {
+      "name": "VehicleHours",
+      "coeffs": {
+        "N": 4.0,
+        "S": 5.0,
+        "E": 6.0,
+        "W": 5.0
+      },
+      "sense": "<=",
+      "rhs": 1000.0,
+      "relaxable": false,
+      "weight": 1.0,
+      "raw_text": ""
+    },
+    {
+      "name": "TotalTrips",
+      "coeffs": {
+        "N": 1.0,
+        "S": 1.0,
+        "E": 1.0,
+        "W": 1.0
+      },
+      "sense": "<=",
+      "rhs": 180.0,
+      "relaxable": false,
+      "weight": 1.0,
+      "raw_text": ""
+    },
+    {
+      "name": "EastWest",
+      "coeffs": {
+        "E": 1.0,
+        "W": 1.0
+      },
+      "sense": "<=",
+      "rhs": 80.0,
+      "relaxable": false,
+      "weight": 1.0,
+      "raw_text": ""
+    },
+    {
+      "name": "NorthSouth",
+      "coeffs": {
+        "N": 1.0,
+        "S": 1.0
+      },
+      "sense": ">=",
+      "rhs": 60.0,
+      "relaxable": true,
+      "weight": 0.5,
+      "raw_text": ""
+    },
+    {
+      "name": "EastWestMin",
+      "coeffs": {
+        "E": 1.0,
+        "W": 1.0
+      },
+      "sense": ">=",
+      "rhs": 40.0,
+      "relaxable": false,
+      "weight": 1.0,
+      "raw_text": ""
+    },
+    {
+      "name": "NorthMin",
+      "coeffs": {
+        "N": 1.0
+      },
+      "sense": ">=",
+      "rhs": 20.0,
+      "relaxable": false,
+      "weight": 1.0,
+      "raw_text": ""
+    },
+    {
+      "name": "SouthMin",
+      "coeffs": {
+        "S": 1.0
+      },
+      "sense": ">=",
+      "rhs": 25.0,
+      "relaxable": false,
+      "weight": 1.0,
+      "raw_text": ""
+    },
+    {
+      "name": "EastMax",
+      "coeffs": {
+        "E": 1.0
+      },
+      "sense": "<=",
+      "rhs": 35.0,
+      "relaxable": true,
+      "weight": 0.8,
+      "raw_text": ""
+    },
+    {
+      "name": "WestMin",
+      "coeffs": {
+        "W": 1.0
+      },
+      "sense": ">=",
+      "rhs": 25.0,
+      "relaxable": true,
+      "weight": 0.7,
+      "raw_text": ""
+    }
+  ],
+  "raw_text": "A logistics company operates four delivery routes: North (N), South (S), East (E), and West (W).\n\nMaximize weekly profit.\n\nProfit per trip:\nN = 120\nS = 150\nE = 180\nW = 140\n\nResource requirements per trip:\nDriver hours:\nN = 5, S = 6, E = 8, W = 7\n\nFuel (liters):\nN = 20, S = 25, E = 30, W = 28\n\nVehicle hours:\nN = 4, S = 5, E = 6, W = 5\n\nAvailable resources:\nDriver hours <= 1200\nFuel <= 5000\nVehicle hours <= 1000\n\nOperational constraints:\nN + S + E + W <= 180\nE + W <= 80\n\nMinimum service commitments:\nN >= 20\nS >= 25\nE >= 15\nW >= 20\n\nAdditional requirements:\nN + S >= 60\nE + W >= 40\n\nSoft preferences:\nE <= 35\nW >= 25\n\nAll variables must be non-negative.\n\nDetermine the number of trips on each route that maximizes weekly profit while satisfying all resource and operational constraints.\n"
+}
